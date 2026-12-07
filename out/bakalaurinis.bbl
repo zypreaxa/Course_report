@@ -1,0 +1,521 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{anyt/global//global/global/global}
+    \entry{louvain}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=7c4ebd50451e5b718eb3d5ad6cfbad71}{%
+           family={Blondel},
+           familyi={B\bibinitperiod},
+           given={Vincent\bibnamedelima D.},
+           giveni={V\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=6b6e1859f5b4504b6f852c6112880f18}{%
+           family={Guillaume},
+           familyi={G\bibinitperiod},
+           given={Jean-Loup},
+           giveni={J\bibinithyphendelim L\bibinitperiod}}}%
+        {{hash=a0bc3d83c54bda6a078936b2d87d6c9f}{%
+           family={Lambiotte},
+           familyi={L\bibinitperiod},
+           given={Renaud},
+           giveni={R\bibinitperiod}}}%
+        {{hash=78c7291a964edd655c49fdec8099ab3e}{%
+           family={Lefebvre},
+           familyi={L\bibinitperiod},
+           given={Etienne},
+           giveni={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{6ef1b75c96dd583dc19da75ac0cb7d23}
+      \strng{fullhash}{6ef1b75c96dd583dc19da75ac0cb7d23}
+      \strng{fullhashraw}{6ef1b75c96dd583dc19da75ac0cb7d23}
+      \strng{bibnamehash}{6ef1b75c96dd583dc19da75ac0cb7d23}
+      \strng{authorbibnamehash}{6ef1b75c96dd583dc19da75ac0cb7d23}
+      \strng{authornamehash}{6ef1b75c96dd583dc19da75ac0cb7d23}
+      \strng{authorfullhash}{6ef1b75c96dd583dc19da75ac0cb7d23}
+      \strng{authorfullhashraw}{6ef1b75c96dd583dc19da75ac0cb7d23}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Statistical Mechanics: Theory and Experiment}
+      \field{title}{Fast unfolding of communities in large networks}
+      \field{year}{2008}
+      \field{pages}{P10008}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.1088/1742-5468/2008/10/P10008
+      \endverb
+    \endentry
+    \entry{sk}{online}{}{}
+      \list{organization}{1}{%
+        {scikit-learn developers}%
+      }
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labeltitlesource}{title}
+      \field{title}{Clustering performance evaluation}
+      \verb{urlraw}
+      \verb https://scikit-learn.org/stable/modules/clustering.html#clustering-performance-evaluation
+      \endverb
+      \verb{url}
+      \verb https://scikit-learn.org/stable/modules/clustering.html#clustering-performance-evaluation
+      \endverb
+    \endentry
+    \entry{danon}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=9757cd9af115d5bebc73dc01a7d39744}{%
+           family={Danon},
+           familyi={D\bibinitperiod},
+           given={Leon},
+           giveni={L\bibinitperiod}}}%
+        {{hash=cfbccb868c0b2e753bc4447a1af9d4eb}{%
+           family={Díaz-Guilera},
+           familyi={D\bibinithyphendelim G\bibinitperiod},
+           given={Albert},
+           giveni={A\bibinitperiod}}}%
+        {{hash=7388bba795bf475b8bcbdfb945695833}{%
+           family={Duch},
+           familyi={D\bibinitperiod},
+           given={Jordi},
+           giveni={J\bibinitperiod}}}%
+        {{hash=6a357114624f649b1b1dedd6e3c92cbd}{%
+           family={Arenas},
+           familyi={A\bibinitperiod},
+           given={Alex},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{13ac2c352b9d7f6165b80872f960e49e}
+      \strng{fullhash}{13ac2c352b9d7f6165b80872f960e49e}
+      \strng{fullhashraw}{13ac2c352b9d7f6165b80872f960e49e}
+      \strng{bibnamehash}{13ac2c352b9d7f6165b80872f960e49e}
+      \strng{authorbibnamehash}{13ac2c352b9d7f6165b80872f960e49e}
+      \strng{authornamehash}{13ac2c352b9d7f6165b80872f960e49e}
+      \strng{authorfullhash}{13ac2c352b9d7f6165b80872f960e49e}
+      \strng{authorfullhashraw}{13ac2c352b9d7f6165b80872f960e49e}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Statistical Mechanics: Theory and Experiment}
+      \field{title}{Comparing community structure identification}
+      \field{year}{2005}
+      \field{pages}{P09008}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.1088/1742-5468/2005/09/P09008
+      \endverb
+    \endentry
+    \entry{fortunato2010}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=3f057d4175c110c6302b495f38eebcb6}{%
+           family={Fortunato},
+           familyi={F\bibinitperiod},
+           given={Santo},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{3f057d4175c110c6302b495f38eebcb6}
+      \strng{fullhash}{3f057d4175c110c6302b495f38eebcb6}
+      \strng{fullhashraw}{3f057d4175c110c6302b495f38eebcb6}
+      \strng{bibnamehash}{3f057d4175c110c6302b495f38eebcb6}
+      \strng{authorbibnamehash}{3f057d4175c110c6302b495f38eebcb6}
+      \strng{authornamehash}{3f057d4175c110c6302b495f38eebcb6}
+      \strng{authorfullhash}{3f057d4175c110c6302b495f38eebcb6}
+      \strng{authorfullhashraw}{3f057d4175c110c6302b495f38eebcb6}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Physics Reports}
+      \field{title}{Community detection in graphs}
+      \field{volume}{486}
+      \field{year}{2010}
+      \field{pages}{75\bibrangedash 174}
+      \range{pages}{100}
+      \verb{doi}
+      \verb 10.1016/j.physrep.2009.11.002
+      \endverb
+    \endentry
+    \entry{resolution}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=3f057d4175c110c6302b495f38eebcb6}{%
+           family={Fortunato},
+           familyi={F\bibinitperiod},
+           given={Santo},
+           giveni={S\bibinitperiod}}}%
+        {{hash=1675b58cd3901f401ee7cd3cf3ee15a4}{%
+           family={Barthélemy},
+           familyi={B\bibinitperiod},
+           given={Marc},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{bb455750f84fa116c4c6fd75c7533472}
+      \strng{fullhash}{bb455750f84fa116c4c6fd75c7533472}
+      \strng{fullhashraw}{bb455750f84fa116c4c6fd75c7533472}
+      \strng{bibnamehash}{bb455750f84fa116c4c6fd75c7533472}
+      \strng{authorbibnamehash}{bb455750f84fa116c4c6fd75c7533472}
+      \strng{authornamehash}{bb455750f84fa116c4c6fd75c7533472}
+      \strng{authorfullhash}{bb455750f84fa116c4c6fd75c7533472}
+      \strng{authorfullhashraw}{bb455750f84fa116c4c6fd75c7533472}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{PNAS}
+      \field{title}{Resolution limit in community detection}
+      \field{volume}{104}
+      \field{year}{2007}
+      \field{pages}{36\bibrangedash 41}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1073/pnas.0605965104
+      \endverb
+    \endentry
+    \entry{ari}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=d5d1d02dd8d174f83c61ea441c89cba6}{%
+           family={Hubert},
+           familyi={H\bibinitperiod},
+           given={Lawrence},
+           giveni={L\bibinitperiod}}}%
+        {{hash=baebbb2356b9e79fc400b332e197f628}{%
+           family={Arabie},
+           familyi={A\bibinitperiod},
+           given={Phipps},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{fa62d725515e6d56c25bb670992fc030}
+      \strng{fullhash}{fa62d725515e6d56c25bb670992fc030}
+      \strng{fullhashraw}{fa62d725515e6d56c25bb670992fc030}
+      \strng{bibnamehash}{fa62d725515e6d56c25bb670992fc030}
+      \strng{authorbibnamehash}{fa62d725515e6d56c25bb670992fc030}
+      \strng{authornamehash}{fa62d725515e6d56c25bb670992fc030}
+      \strng{authorfullhash}{fa62d725515e6d56c25bb670992fc030}
+      \strng{authorfullhashraw}{fa62d725515e6d56c25bb670992fc030}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Classification}
+      \field{title}{Comparing partitions}
+      \field{volume}{2}
+      \field{year}{1985}
+      \field{pages}{193\bibrangedash 218}
+      \range{pages}{26}
+      \verb{doi}
+      \verb 10.1007/BF01908075
+      \endverb
+    \endentry
+    \entry{lfr}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=831f2bfeca4c2e57705e84268455e7ed}{%
+           family={Lancichinetti},
+           familyi={L\bibinitperiod},
+           given={Andrea},
+           giveni={A\bibinitperiod}}}%
+        {{hash=3f057d4175c110c6302b495f38eebcb6}{%
+           family={Fortunato},
+           familyi={F\bibinitperiod},
+           given={Santo},
+           giveni={S\bibinitperiod}}}%
+        {{hash=7bf86f8cac7f65e65f53c7cd54661e36}{%
+           family={Radicchi},
+           familyi={R\bibinitperiod},
+           given={Filippo},
+           giveni={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{3fe0dfac1d409e90abc573551153a6a9}
+      \strng{fullhash}{3fe0dfac1d409e90abc573551153a6a9}
+      \strng{fullhashraw}{3fe0dfac1d409e90abc573551153a6a9}
+      \strng{bibnamehash}{3fe0dfac1d409e90abc573551153a6a9}
+      \strng{authorbibnamehash}{3fe0dfac1d409e90abc573551153a6a9}
+      \strng{authornamehash}{3fe0dfac1d409e90abc573551153a6a9}
+      \strng{authorfullhash}{3fe0dfac1d409e90abc573551153a6a9}
+      \strng{authorfullhashraw}{3fe0dfac1d409e90abc573551153a6a9}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Physical Review E}
+      \field{title}{Benchmark graphs for testing community detection algorithms}
+      \field{volume}{78}
+      \field{year}{2008}
+      \field{pages}{046110}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevE.78.046110
+      \endverb
+    \endentry
+    \entry{nx}{online}{}{}
+      \list{organization}{1}{%
+        {NetworkX developers}%
+      }
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{labeltitlesource}{title}
+      \field{title}{NetworkX documentation: Community detection}
+      \verb{urlraw}
+      \verb https://networkx.org/documentation/stable/reference/algorithms/community.html
+      \endverb
+      \verb{url}
+      \verb https://networkx.org/documentation/stable/reference/algorithms/community.html
+      \endverb
+    \endentry
+    \entry{newman2004}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=4bf3b98e94373b42e6f6e6dfddaf4daa}{%
+           family={Newman},
+           familyi={N\bibinitperiod},
+           given={M.\bibnamedelimi E.\bibnamedelimi J.},
+           giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=3a7c16fcf03c4a8aacfb75fe018199fd}{%
+           family={Girvan},
+           familyi={G\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{0f0d8773c379c27ba121ae8ebcc58dfc}
+      \strng{fullhash}{0f0d8773c379c27ba121ae8ebcc58dfc}
+      \strng{fullhashraw}{0f0d8773c379c27ba121ae8ebcc58dfc}
+      \strng{bibnamehash}{0f0d8773c379c27ba121ae8ebcc58dfc}
+      \strng{authorbibnamehash}{0f0d8773c379c27ba121ae8ebcc58dfc}
+      \strng{authornamehash}{0f0d8773c379c27ba121ae8ebcc58dfc}
+      \strng{authorfullhash}{0f0d8773c379c27ba121ae8ebcc58dfc}
+      \strng{authorfullhashraw}{0f0d8773c379c27ba121ae8ebcc58dfc}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Physical Review E}
+      \field{title}{Finding and evaluating community structure in networks}
+      \field{volume}{69}
+      \field{year}{2004}
+      \field{pages}{026113}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevE.69.026113
+      \endverb
+    \endentry
+    \entry{ganet}{inproceedings}{}{}
+      \name{author}{1}{}{%
+        {{hash=21e4246afb93d9b95c667c5a9cef5e43}{%
+           family={Pizzuti},
+           familyi={P\bibinitperiod},
+           given={Clara},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{21e4246afb93d9b95c667c5a9cef5e43}
+      \strng{fullhash}{21e4246afb93d9b95c667c5a9cef5e43}
+      \strng{fullhashraw}{21e4246afb93d9b95c667c5a9cef5e43}
+      \strng{bibnamehash}{21e4246afb93d9b95c667c5a9cef5e43}
+      \strng{authorbibnamehash}{21e4246afb93d9b95c667c5a9cef5e43}
+      \strng{authornamehash}{21e4246afb93d9b95c667c5a9cef5e43}
+      \strng{authorfullhash}{21e4246afb93d9b95c667c5a9cef5e43}
+      \strng{authorfullhashraw}{21e4246afb93d9b95c667c5a9cef5e43}
+      \field{extraname}{1}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Parallel Problem Solving from Nature -- PPSN X}
+      \field{title}{{GA-Net}: A Genetic Algorithm for Community Detection in Social Networks}
+      \field{year}{2008}
+      \field{pages}{1081\bibrangedash 1090}
+      \range{pages}{10}
+      \verb{urlraw}
+      \verb https://iris.cnr.it/handle/20.500.14243/70092
+      \endverb
+      \verb{url}
+      \verb https://iris.cnr.it/handle/20.500.14243/70092
+      \endverb
+    \endentry
+    \entry{moga}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=21e4246afb93d9b95c667c5a9cef5e43}{%
+           family={Pizzuti},
+           familyi={P\bibinitperiod},
+           given={Clara},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{21e4246afb93d9b95c667c5a9cef5e43}
+      \strng{fullhash}{21e4246afb93d9b95c667c5a9cef5e43}
+      \strng{fullhashraw}{21e4246afb93d9b95c667c5a9cef5e43}
+      \strng{bibnamehash}{21e4246afb93d9b95c667c5a9cef5e43}
+      \strng{authorbibnamehash}{21e4246afb93d9b95c667c5a9cef5e43}
+      \strng{authornamehash}{21e4246afb93d9b95c667c5a9cef5e43}
+      \strng{authorfullhash}{21e4246afb93d9b95c667c5a9cef5e43}
+      \strng{authorfullhashraw}{21e4246afb93d9b95c667c5a9cef5e43}
+      \field{extraname}{2}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Evolutionary Computation}
+      \field{title}{A Multiobjective Genetic Algorithm to Find Communities in Complex Networks}
+      \field{year}{2012}
+      \verb{doi}
+      \verb 10.1109/TEVC.2011.2161090
+      \endverb
+    \endentry
+    \entry{lpa}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=8d6adf4030c1e7e3f9608b6933bc902f}{%
+           family={Raghavan},
+           familyi={R\bibinitperiod},
+           given={Usha\bibnamedelima Nandini},
+           giveni={U\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+        {{hash=d85e8d2b76e8626b1a45373f4e027914}{%
+           family={Albert},
+           familyi={A\bibinitperiod},
+           given={Réka},
+           giveni={R\bibinitperiod}}}%
+        {{hash=da2607ef336deb7d95558880f6588b70}{%
+           family={Kumara},
+           familyi={K\bibinitperiod},
+           given={Soundar},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{3b7ae2d489406f9b2e2dc56c64dcd8ab}
+      \strng{fullhash}{3b7ae2d489406f9b2e2dc56c64dcd8ab}
+      \strng{fullhashraw}{3b7ae2d489406f9b2e2dc56c64dcd8ab}
+      \strng{bibnamehash}{3b7ae2d489406f9b2e2dc56c64dcd8ab}
+      \strng{authorbibnamehash}{3b7ae2d489406f9b2e2dc56c64dcd8ab}
+      \strng{authornamehash}{3b7ae2d489406f9b2e2dc56c64dcd8ab}
+      \strng{authorfullhash}{3b7ae2d489406f9b2e2dc56c64dcd8ab}
+      \strng{authorfullhashraw}{3b7ae2d489406f9b2e2dc56c64dcd8ab}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Physical Review E}
+      \field{title}{Near linear time algorithm to detect community structures in large-scale networks}
+      \field{volume}{76}
+      \field{year}{2007}
+      \field{pages}{036106}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevE.76.036106
+      \endverb
+    \endentry
+    \entry{shi2025}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=781fefb2f2c15b6c549ada3aeb6bfb36}{%
+           family={Shi},
+           familyi={S\bibinitperiod},
+           given={JinNuo},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{781fefb2f2c15b6c549ada3aeb6bfb36}
+      \strng{fullhash}{781fefb2f2c15b6c549ada3aeb6bfb36}
+      \strng{fullhashraw}{781fefb2f2c15b6c549ada3aeb6bfb36}
+      \strng{bibnamehash}{781fefb2f2c15b6c549ada3aeb6bfb36}
+      \strng{authorbibnamehash}{781fefb2f2c15b6c549ada3aeb6bfb36}
+      \strng{authornamehash}{781fefb2f2c15b6c549ada3aeb6bfb36}
+      \strng{authorfullhash}{781fefb2f2c15b6c549ada3aeb6bfb36}
+      \strng{authorfullhashraw}{781fefb2f2c15b6c549ada3aeb6bfb36}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Scientific Reports}
+      \field{title}{A hierarchical model for community identification in complex networks through modularity and genetic algorithm}
+      \field{volume}{15}
+      \field{year}{2025}
+      \field{pages}{16350}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1038/s41598-025-00329-3
+      \endverb
+    \endentry
+    \entry{leiden}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=18f2a50c77e449afe5f4860879107330}{%
+           family={Traag},
+           familyi={T\bibinitperiod},
+           given={Vincent\bibnamedelima A.},
+           giveni={V\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=783af1eb97144feb275a9c50368af326}{%
+           family={Waltman},
+           familyi={W\bibinitperiod},
+           given={Ludo},
+           giveni={L\bibinitperiod}}}%
+        {{hash=994b93c88bd25e51c7ed58e11eb69f12}{%
+           family={Eck},
+           familyi={E\bibinitperiod},
+           given={Nees\bibnamedelima Jan},
+           giveni={N\bibinitperiod\bibinitdelim J\bibinitperiod},
+           prefix={van},
+           prefixi={v\bibinitperiod}}}%
+      }
+      \strng{namehash}{51239f66f14dc1517d07e635bcfc4e09}
+      \strng{fullhash}{51239f66f14dc1517d07e635bcfc4e09}
+      \strng{fullhashraw}{51239f66f14dc1517d07e635bcfc4e09}
+      \strng{bibnamehash}{51239f66f14dc1517d07e635bcfc4e09}
+      \strng{authorbibnamehash}{51239f66f14dc1517d07e635bcfc4e09}
+      \strng{authornamehash}{51239f66f14dc1517d07e635bcfc4e09}
+      \strng{authorfullhash}{51239f66f14dc1517d07e635bcfc4e09}
+      \strng{authorfullhashraw}{51239f66f14dc1517d07e635bcfc4e09}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Scientific Reports}
+      \field{title}{From Louvain to Leiden: guaranteeing well-connected communities}
+      \field{volume}{9}
+      \field{year}{2019}
+      \field{pages}{5233}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1038/s41598-019-41695-z
+      \endverb
+    \endentry
+    \entry{zachary}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=fdc8daa132cd9d6dfd4a7a073ac407ab}{%
+           family={Zachary},
+           familyi={Z\bibinitperiod},
+           given={Wayne\bibnamedelima W.},
+           giveni={W\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \strng{namehash}{fdc8daa132cd9d6dfd4a7a073ac407ab}
+      \strng{fullhash}{fdc8daa132cd9d6dfd4a7a073ac407ab}
+      \strng{fullhashraw}{fdc8daa132cd9d6dfd4a7a073ac407ab}
+      \strng{bibnamehash}{fdc8daa132cd9d6dfd4a7a073ac407ab}
+      \strng{authorbibnamehash}{fdc8daa132cd9d6dfd4a7a073ac407ab}
+      \strng{authornamehash}{fdc8daa132cd9d6dfd4a7a073ac407ab}
+      \strng{authorfullhash}{fdc8daa132cd9d6dfd4a7a073ac407ab}
+      \strng{authorfullhashraw}{fdc8daa132cd9d6dfd4a7a073ac407ab}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Anthropological Research}
+      \field{title}{An Information Flow Model for Conflict and Fission in Small Groups}
+      \field{volume}{33}
+      \field{year}{1977}
+      \field{pages}{452\bibrangedash 473}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1086/jar.33.4.3629752
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

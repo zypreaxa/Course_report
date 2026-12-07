@@ -1,0 +1,316 @@
+% !TeX program = lualatex
+\documentclass[]{VUMIFTemplateClass}
+\usepackage{indentfirst,amsmath,amssymb,graphicx,algorithmic,tabularx,booktabs,tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage{biblatex}
+\addbibresource{bibliografija.bib}
+\renewcommand\thefigure{\arabic{figure} pav.}
+\renewcommand\thetable{\arabic{table} lentelė.}
+\studyprogramme{Informacinių sistemų inžinerijos}
+\worktype{Kursinis projektas}
+\worktitle{Genetinis algoritmas grafams klasterizuoti}
+\secondworktitle{A Genetic Algorithm for Graph Clustering}
+\workauthor{Rimantas Liulys}
+\supervisor{[Įrašyti darbo vadovą]}
+\begin{document}
+\selectlanguage{lithuanian}
+\onehalfspacing
+\input{TitlePage}
+\sectionnonum{Santrauka}
+Darbe nagrinėjamas grafų viršūnių klasterizavimo uždavinys, kai grafo struktūroje siekiama nustatyti tarpusavyje glaudžiai susijusias viršūnių grupes. Analizuojami klasterizavimo kokybės kriterijai, alternatyvūs grafų klasterizavimo metodai ir genetinių algoritmų taikymo būdai. Remiantis analize projektuojamas genetinis algoritmas, kuriame sprendiniai koduojami gretimumo nuorodomis, o tinkamumas vertinamas pagal moduliarumą. Numatoma tyrimo metodologija apima sintetinius ir realius grafus, pakartotinius algoritmo vykdymus, palyginimą su Louvain, Leiden bei žymių skleidimo metodais. Apibrėžiami kokybės, stabilumo ir vykdymo laiko vertinimo kriterijai. Šiame darbo etape eksperimentiniai rezultatai nepateikiami.
+
+\textbf{Raktiniai žodžiai:} grafai, klasterizavimas, genetinis algoritmas, moduliarumas, stabilumas.
+\sectionnonum{Summary}
+\begin{english}
+This course project examines the problem of graph vertex clustering, focusing on the identification of densely connected groups. Existing clustering methods, evaluation criteria and genetic algorithm designs are analysed. A genetic algorithm based on adjacency encoding and modularity optimisation is proposed. The research methodology specifies synthetic and real-world graphs, repeated runs, and comparisons with Louvain, Leiden and label propagation. Quality, stability and execution time are considered separately. Experimental results are not presented at this stage.
+
+\textbf{Keywords:} graphs, clustering, genetic algorithm, modularity, stability.
+\end{english}
+\clearpage
+\singlespacing
+\tableofcontents
+\onehalfspacing
+\clearpage
+\sectionnonum{Įvadas}
+Grafai naudojami objektams ir jų tarpusavio ryšiams vaizduoti. Socialiniame tinkle viršūnės gali žymėti žmones, o briaunos -- jų ryšius. Panašiu būdu galima nagrinėti kompiuterių tinklus arba susijusių dokumentų rinkinius. Kai grafas didelis, pavienių briaunų analizė ne visada leidžia suprasti jo bendrą struktūrą. Grafų klasterizavimas padeda išskirti viršūnių grupes, kurių tarpusavio ryšiai yra stipresni negu ryšiai su kitomis grupėmis \cite{fortunato2010}.
+
+Klasterizavimo rezultatas priklauso ne tik nuo grafo struktūros, bet ir nuo pasirinkto kokybės kriterijaus. Viename grafe gali egzistuoti keli skirtingi prasmingi skaidiniai. Be to, moduliarumo optimizavimas ne visada leidžia atskirti mažus klasterius \cite{resolution}. Todėl vien tik didelė pasirinktos tikslo funkcijos reikšmė nėra pakankamas pagrindas spręsti apie algoritmo kokybę.
+
+Genetinis algoritmas suteikia galimybę vienu metu nagrinėti populiaciją skirtingų skaidinių ir keisti juos genetiniais operatoriais. Toks metodas jau taikytas bendruomenių paieškai grafuose \cite{ganet,moga}. Tačiau atsitiktiniai operatoriai ir jų parametrai lemia, kad atskirų vykdymų rezultatai gali skirtis. Šiame darbe svarbu ne tik pasirinkti tinkamą sprendinio paieškos būdą, bet ir numatyti, kaip bus vertinamas jo patikimumas.
+
+\textbf{Darbo problema.} Kaip parinkti genetinio algoritmo komponentus grafo viršūnių klasterizavimui ir įvertinti gautų skaidinių kokybę bei stabilumą, atsižvelgiant į grafo struktūrą ir alternatyvius metodus?
+
+\textbf{Darbo objektas.} Genetinių algoritmų taikymas grafų viršūnių klasterizavimo uždaviniui.
+
+\textbf{Darbo tikslas.} Pritaikyti genetinį algoritmą grafo viršūnių klasterizavimui.
+
+\textbf{Darbo uždaviniai:}
+\begin{enumerate}
+\item Išanalizuoti grafų klasterizavimo uždavinį, jo sprendimo principus ir pagrindinius klasterizavimo vertinimo kriterijus;
+\item Išanalizuoti grafų klasterizavimui taikomus metodus ir genetinių algoritmų panaudojamumą šiam uždaviniui;
+\item Palyginti nagrinėjamus genetinių algoritmų taikymo grafų klasterizavimui būdus pagal pasirinktus kriterijus ir nustatyti jų privalumus bei trūkumus;
+\item Parinkti sprendinio kodavimo būdą, tinkamumo funkciją ir genetinius operatorius;
+\item Parengti rezultatų stabilumo vertinimo scenarijus klasterizavimo algoritmams;
+\item Apibrėžti algoritmo rezultatų vertinimo ir validavimo kriterijus bei palyginti su alternatyviais grafų klasterizavimo metodais.
+\end{enumerate}
+\textbf{Darbo ribos.} Nagrinėjami paprastieji nesvertiniai neorientuotieji grafai ir nepersidengiantys klasteriai. Klasterių skaičius iš anksto nenustatomas. Darbe projektuojamas algoritmas ir jo tyrimas, o eksperimentinis įgyvendinimas paliekamas tolesniam etapui.
+\section{Analitinė dalis}
+\subsection{Grafų klasterizavimo uždavinys}
+Grafas apibrėžiamas kaip pora $G=(V,E)$, kur $V$ yra viršūnių aibė, o $E$ -- briaunų aibė. Žymima $n=|V|$, $m=|E|$. Paprastajame neorientuotajame grafe nėra kilpų ir lygiagrečių briaunų. Gretimumo matrica $A$ yra simetrinė, o jos elementas $A_{ij}$ lygus vienetui, jei viršūnes $i$ ir $j$ jungia briauna, kitu atveju lygus nuliui. Viršūnės laipsnis $d_i=\sum_j A_{ij}$ nurodo jos kaimynų skaičių. Retiesiems grafams praktiškiau naudoti kaimynų sąrašus, nes matricai reikėtų $O(n^2)$ atminties, o sąrašams -- $O(n+m)$.
+
+Klasterizavimo rezultatas yra skaidinys $\mathcal C=\{C_1,\ldots,C_k\}$, tenkinantis sąlygas
+\begin{equation}
+ C_i\ne\varnothing,\qquad \bigcup_{i=1}^{k} C_i=V,\qquad C_i\cap C_j=\varnothing\ (i\ne j).
+\end{equation}
+Taigi kiekviena viršūnė priskiriama tik vienam klasteriui. Skirtingos klasterių numeracijos gali žymėti tą patį skaidinį. Pavyzdžiui, vektoriai $(1,1,2,2)$ ir $(2,2,1,1)$ aprašo vienodą grupavimą. Į tai reikia atsižvelgti lyginant sprendinius.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[v/.style={circle,draw,minimum size=7mm},every node/.style={font=\small}]
+\foreach \x/\y/\i in {0/0/1,1/1/2,1/-1/3,4/0/4,5/1/5,5/-1/6}{\node[v] (n\i) at (\x,\y) {\i};}
+\draw (n1)--(n2)--(n3)--(n1) (n4)--(n5)--(n6)--(n4) (n2)--(n4);
+\draw[dashed,rounded corners] (-.6,-1.5) rectangle (1.6,1.5);
+\draw[dashed,rounded corners] (3.4,-1.5) rectangle (5.6,1.5);
+\node at (.5,-1.9) {$C_1$};\node at (4.5,-1.9) {$C_2$};
+\end{tikzpicture}
+\caption{Dviejų klasterių grafo pavyzdys (sudaryta darbo rengimui)}\label{fig:graph}
+\end{figure}
+\ref{fig:graph} paveiksle pateiktame grafe kiekvienas klasteris sudarytas iš trijų viršūnių. Klasterių viduje yra po tris briaunas, o tarp jų -- viena. Šiuo atveju skaidinį nesunku nustatyti vizualiai. Didesniuose grafuose ribos ne visada tokios aiškios, todėl reikalingas formalus kokybės kriterijus.
+
+Grafų klasterizavimą reikia atskirti nuo subalansuoto grafo skaidymo uždavinio. Pastarajame dažnai reikalaujama gauti nustatytą skaičių panašaus dydžio grupių ir sumažinti tarpgrupinių briaunų skaičių. Bendruomenių paieškoje grupės gali būti nevienodo dydžio, o jų skaičius nustatomas pagal grafo struktūrą \cite{fortunato2010}. Šiam darbui antrasis požiūris tinkamesnis, nes nėra išankstinės informacijos apie klasterių skaičių.
+
+Jei vertinamas tik tarpklasterinių briaunų skaičius, visų viršūnių priskyrimas vienai grupei duoda nulį. Toks sprendinys nebūtinai informatyvus. Kita kraštutinė situacija -- kiekviena viršūnė sudaro atskirą klasterį. Vertinimo kriterijus turi padėti atskirti šiuos atvejus nuo skaidinių, kurie atspindi grafo vidinę struktūrą.
+\subsection{Klasterizavimo kokybės vertinimo kriterijai}
+\subsubsection{Moduliarumas}
+Moduliarumas (angl. \textit{modularity}) lygina grafo vidinių klasterių briaunų skaičių su tikėtinu skaičiumi pagal atsitiktinių ryšių modelį, atsižvelgiantį į viršūnių laipsnius \cite{newman2004}. Kai $m>0$, jis apskaičiuojamas taip:
+\begin{equation}\label{eq:q}
+ Q=\frac{1}{2m}\sum_{i,j}\left(A_{ij}-\frac{d_i d_j}{2m}\right)\delta(c_i,c_j),
+\end{equation}
+čia $c_i$ yra viršūnės klasterio žymė, o $\delta$ lygi vienetui, kai žymės sutampa. Skaičiavimui naudojama lygiavertė forma:
+\begin{equation}\label{eq:q2}
+ Q=\sum_{C\in\mathcal C}\left(\frac{l_C}{m}-\left(\frac{D_C}{2m}\right)^2\right),
+\end{equation}
+kur $l_C$ -- vidinių briaunų skaičius, $D_C=\sum_{i\in C}d_i$. Ši forma leidžia išvengti visos gretimumo matricos peržiūros. Vieno skaidinio vertinimui pakanka suskaičiuoti klasterių laipsnių sumas ir peržiūrėti briaunas.
+
+Pavyzdyje iš \ref{fig:graph} pav. $m=7$, abiejų klasterių $l_C=3$, $D_C=7$. Taigi $Q=2(3/7-1/4)=5/14\approx0{,}357$. Priskyrus visas viršūnes vienam klasteriui, gaunama $Q=0$. Tai rankiniu būdu apskaičiuotas iliustracinis pavyzdys, o ne atlikto eksperimento rezultatas. Jis taip pat gali būti naudojamas būsimai realizacijai patikrinti.
+
+Moduliarumas patogus tuo, kad nereikalauja etaloninių žymių ir leidžia lyginti skirtingą klasterių skaičių turinčius skaidinius. Vis dėlto jo optimizavimo skiriamoji geba priklauso nuo bendro grafo dydžio. Maži gerai susieti klasteriai gali būti sujungti į didesnį klasterį \cite{resolution}. Todėl moduliarumas bus pagrindinė tinkamumo funkcija, tačiau ne vienintelis vertinimo rodiklis.
+\subsubsection{Klasterių ribų vertinimas}
+Klasterio laidumas (angl. \textit{conductance}) apibrėžiamas formule
+\begin{equation}
+ \phi(C)=\frac{|E(C,V\setminus C)|}{\min(D_C,2m-D_C)}.
+\end{equation}
+Mažesnė reikšmė rodo mažesnę santykinę ryšių dalį tarp klasterio ir likusio grafo. Rodiklis neskaičiuojamas, jei vardiklis lygus nuliui. Tyrime numatoma pateikti galiojančių klasterių laidumo medianą bei klasterių, kuriems rodiklis neapibrėžtas, skaičių. Taip išvengiama klaidinančio nulinės reikšmės priskyrimo vieno klasterio skaidiniui.
+
+Laidumas papildo moduliarumą, tačiau vien tik mažas laidumas taip pat neįrodo, kad skaidinys sutampa su prasminga bendruomenių struktūra. Dėl šios priežasties sintetiniams grafams numatomi išoriniai kriterijai, kuriems reikalingas etaloninis skaidinys.
+\subsubsection{Etaloninių ir gautų skaidinių palyginimas}
+Normalizuota tarpusavio informacija (NMI) leidžia lyginti du skaidinius nepriklausomai nuo klasterių numeracijos \cite{danon}. Tegul $U$ ir $W$ yra du skaidiniai, o $p_{ij}=|U_i\cap W_j|/n$, $p_i=|U_i|/n$, $q_j=|W_j|/n$. Tuomet
+\begin{equation}
+ I(U,W)=\sum_{i,j:p_{ij}>0}p_{ij}\log\frac{p_{ij}}{p_iq_j},\qquad
+ H(U)=-\sum_i p_i\log p_i.
+\end{equation}
+Pasirenkama aritmetinio vidurkio normalizacija:
+\begin{equation}
+ \mathrm{NMI}(U,W)=\frac{2I(U,W)}{H(U)+H(W)}.
+\end{equation}
+Reikšmė artima vienetui rodo didelį skaidinių sutapimą. Abiem skaidiniams turint vieną klasterį, pagal pasirinktą bibliotekos konvenciją grąžinama 1.
+
+Koreguotasis Rand indeksas (ARI) vertina viršūnių porų priskyrimo sutapimą ir atsižvelgia į atsitiktinio sutapimo tikimybę \cite{ari}. Žymint $n_{ij}=|U_i\cap W_j|$, $a_i=|U_i|$, $b_j=|W_j|$, $T=\binom n2$, gaunama
+\begin{equation}
+ \mathrm{ARI}=\frac{\sum_{ij}\binom{n_{ij}}2-AB/T}{(A+B)/2-AB/T},
+ \quad A=\sum_i\binom{a_i}2,\quad B=\sum_j\binom{b_j}2.
+\end{equation}
+Vienodų skaidinių ARI yra 1, atsitiktiniam sutapimui būdingos reikšmės apie nulį, o neigiamos reikšmės taip pat galimos. Kraštutinius atvejus, kai vardiklis lygus nuliui, tvarkys patikrinta bibliotekos realizacija \cite{sk}. ARI bus naudojamas ir pakartotinių vykdymų stabilumui įvertinti.
+
+\begin{table}[ht]
+\caption{Numatomų vertinimo kriterijų paskirtis}\label{tab:metrics}\centering\small
+\begin{tabularx}{\textwidth}{l l X}
+\toprule Rodiklis & Etalonas & Paskirtis\\\midrule
+Moduliarumas & Nereikalingas & Vidinių ryšių struktūra ir tinkamumo funkcija.\\
+Laidumas & Nereikalingas & Klasterių ribų atskyrimas.\\
+NMI & Reikalingas & Informacinis skaidinių sutapimas.\\
+ARI & Reikalingas & Porų sutapimas; tarp vykdymų -- stabilumas.\\
+Vykdymo laikas & Nereikalingas & Skaičiavimo išteklių palyginimas.\\\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Alternatyvūs grafų klasterizavimo metodai}
+\textbf{Louvain metodas.} Metodas remiasi moduliarumo didinimu perkeliant viršūnes tarp klasterių, vėliau agreguojant klasterius į naujo grafo viršūnes \cite{louvain}. Šis principas leidžia dirbti skirtingais struktūros lygmenimis. Lyginant su genetiniu algoritmu, nėra būtina palaikyti daugelio skaidinių populiacijos. Vis dėlto vietiniai sprendimai gali priklausyti nuo viršūnių apdorojimo tvarkos. Louvain pasirinkimas kaip bazinio metodo leidžia palyginti skirtingas to paties kriterijaus optimizavimo strategijas.
+
+\textbf{Leiden metodas.} Leiden algoritmas papildo vietinį skaidinio gerinimą klasterių tikslinimu ir sprendžia Louvain galinčių susidaryti blogai susietų ar nesusietų klasterių problemą \cite{leiden}. Šis metodas svarbus dėl to, kad projektuojamo genetinio algoritmo kodavimas taip pat numato susietus klasterius. Palyginimui bus naudojama moduliarumo, o ne kitos galimos Leiden tikslo funkcijos, konfigūracija.
+
+\textbf{Žymių skleidimo metodas.} Pradžioje viršūnės turi individualias žymes, kurios keičiamos pagal kaimynų žymes. Dažnai pasikartojanti kaimynų žymė perduodama nagrinėjamai viršūnei \cite{lpa}. Metodas nereikalauja iš anksto pasirinkti moduliarumo kaip optimizavimo funkcijos. Dėl to jis bus naudojamas kaip kitokiu principu veikiančio algoritmo pavyzdys. Atsitiktinė apdorojimo tvarka bei lygiaverčių žymių pasirinkimas gali paveikti rezultatą, todėl jam taip pat reikalingi pakartotiniai vykdymai.
+
+\begin{table}[ht]\centering\small
+\caption{Alternatyvių metodų palyginimas}\label{tab:baseline}
+\begin{tabularx}{\textwidth}{l X X X}\toprule
+Metodas & Paieškos principas & Privalumas tyrimui & Ribotumas\\\midrule
+Louvain & Vietinis moduliarumo gerinimas & Tas pats kokybės kriterijus & Galimi nesusieti klasteriai\\
+Leiden & Vietinis gerinimas ir tikslinimas & Susietumo aspektas & Papildoma realizacijos priklausomybė\\
+Žymių skleidimas & Kaimynų žymių atnaujinimas & Kitokia paieškos strategija & Priklausomybė nuo atnaujinimų tvarkos\\
+Genetinis & Populiacijos evoliucija & Lankstūs operatoriai ir kriterijai & Didesnė parametrų ir vertinimų apimtis\\\bottomrule
+\end{tabularx}
+\end{table}
+Lentelėje \ref{tab:baseline} pateikiamas metodų principų, o ne išmatuoto našumo palyginimas. Nėra pagrindo iš anksto teigti, kad genetinis algoritmas bus tikslesnis arba spartesnis. Eksperimentuose svarbu nustatyti, ar papildomos paieškos sąnaudos duoda pastebimą kokybės arba stabilumo naudą.
+\subsection{Genetinių algoritmų taikymas}
+Genetiniame algoritme populiacija sudaryta iš kandidatinių sprendinių, vadinamų individais. Kiekvienas individas koduoja grafo skaidinį. Tinkamumo funkcija įvertina sprendinio kokybę, atranka pasirenka tėvinius individus, kryžminimas sujungia jų informaciją, o mutacija įveda atsitiktinių pakeitimų. Kartojant šiuos veiksmus ieškoma geresnių sprendinių. Paieškos sėkmė priklauso nuo pusiausvyros tarp jau rastų gerų sprendinių panaudojimo ir naujų skaidinių tyrimo.
+
+\subsubsection{Sprendinių kodavimas}
+Paprastas kodavimo būdas yra klasterių žymių vektorius $x=(c_1,\ldots,c_n)$. Jis lengvai suprantamas ir dekoduojamas, tačiau dvi skirtingos žymių numeracijos gali reikšti tą patį skaidinį. Kryžminant tokius vektorius be žymių suderinimo, vaiko skaidinys gali prarasti abiejų tėvų klasterių struktūrą. Be to, vienodą žymę turinčios viršūnės nebūtinai sudaro susietą pografį.
+
+Gretimumo nuorodomis pagrįstas kodavimas (angl. \textit{locus-based adjacency representation}), naudotas GA-Net \cite{ganet}, kiekvienai viršūnei priskiria vieną jos kaimyną. Iš pasirinktų nuorodų sudaryto neorientuoto grafo jungiosios komponentės laikomos klasteriais. Šis kodavimas nepriklauso nuo klasterių numeracijos ir nereikalauja iš anksto nustatyti jų skaičiaus.
+
+Projektuojamame variante leidžiama nuoroda į save, kuri nesukuria briaunos dekoduotame grafe. Taip galima vaizduoti vienos viršūnės klasterį ir apdoroti izoliuotas viršūnes. Jei $N(i)$ žymi viršūnės kaimynus, kiekvienas genas tenkina $x_i\in N(i)\cup\{i\}$. Bet kuris susietų klasterių skaidinys gali būti užkoduotas parenkant kiekvieno klasterio jungiamąjį medį ir nuorodas į jo šaknį. Tačiau nesusietų klasterių šis būdas neatvaizduoja. Tai sąmoningas apribojimas, atitinkantis pasirinktą klasterio sampratą.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+\foreach \i/\a in {1/2,2/1,3/2,4/5,5/4,6/5}{\node at (\i,1) {\i};\node[draw,minimum size=8mm] at (\i,0) {\a};}
+\draw[rounded corners,dashed] (.5,-.6) rectangle (3.5,.6);\draw[rounded corners,dashed] (3.5,-.6) rectangle (6.5,.6);
+\node at (2,-1) {$\{1,2,3\}$};\node at (5,-1) {$\{4,5,6\}$};
+\node[anchor=east] at (.4,1) {Viršūnė};\node[anchor=east] at (.4,0) {Genas};
+\end{tikzpicture}
+\caption{Gretimumo nuorodų kodavimo pavyzdys}\label{fig:encoding}
+\end{figure}
+\ref{fig:encoding} paveiksle pateiktas vektorius $(2,1,2,5,4,5)$ atitinka dvi jungiąsias komponentes. Dekoduojant nesvarbu, kad kai kurios nuorodos pasikartoja priešingomis kryptimis. Skirtingos chromosomos gali duoti tą patį skaidinį, todėl genotipų įvairovė nėra tapati skaidinių įvairovei.
+\subsubsection{Tinkamumo funkcija ir genetiniai operatoriai}
+Vieno kriterijaus optimizavimas leidžia tiesiogiai rikiuoti individus pagal tinkamumą. Kelių kriterijų atveju galima atskirai vertinti vidinius ir išorinius ryšius, tačiau tenka apibrėžti kompromisą arba palaikyti Pareto aibę. Šiam projektui pasirenkamas vienas kriterijus -- moduliarumas pagal (\ref{eq:q2}) formulę. NMI ir ARI nebus naudojami atrankai, nes realaus grafo etaloninės žymės gali būti nežinomos. Taip išvengiama ir testavimo etalonų panaudojimo optimizavimui.
+
+Turnyrinė atranka parenka kelis atsitiktinius individus ir iš jų išrenka didžiausio tinkamumo individą. Skirtingai nuo atrankos, paremtos proporcingomis tinkamumo reikšmėmis, jai nereikia pertvarkyti neigiamų moduliarumo reikšmių. Didesnis turnyras stiprina atrankos spaudimą, tačiau gali sumažinti populiacijos įvairovę. Todėl turnyro dydis bus tiriamas arba fiksuojamas išankstinio derinimo metu.
+
+Tolygusis kryžminimas kiekvienai pozicijai atsitiktinai pasirenka vieno iš dviejų tėvų geną. Kadangi abiejų tėvų genai nurodo tos pačios viršūnės kaimyną arba ją pačią, palikuonio genai išlieka galiojantys. Vis dėlto galiojantis palikuonis nebūtinai išlaiko gerą tėvų klasterių struktūrą: pakeitus vieną nuorodą gali susijungti arba atsiskirti ištisos komponentės.
+
+Mutacija pakeičia geną kita galiojančia nuoroda. Jei alternatyvų nėra, genas nekeičiamas. Maža mutacijos tikimybė gali riboti naujų skaidinių paiešką, o didelė -- suardyti jau rastą struktūrą. Elitizmas leidžia išsaugoti geriausią individą nepakitusį ir užtikrina, kad geriausia populiacijos tinkamumo reikšmė nemažėtų. Tai nėra garantija, kad bus rastas globalus optimumas.
+\subsection{Esamų genetinių algoritmų palyginimas}
+GA-Net metodas \cite{ganet} naudoja grafo struktūrą atspindintį kodavimą ir bendruomenės kokybės funkciją (angl. \textit{community score}). Šio darbo požiūriu svarbiausias GA-Net indėlis yra sprendinio atvaizdavimas gretimumo nuorodomis. Jis leidžia vykdyti genetinius operatorius neįvedant fiksuoto klasterių skaičiaus. Tačiau jo tikslo funkcija skiriasi nuo moduliarumo, todėl tiesiogiai lyginant tinkamumo reikšmes būtų lyginami nevienodi dydžiai.
+
+Pizzuti kelių kriterijų genetinis algoritmas \cite{moga} nagrinėja bendruomenių paiešką kaip daugiakriterį uždavinį. Vietoje vieno tinkamumo skaičiaus evoliucija gali palaikyti skirtingus kompromisinius skaidinius. Tai naudinga, kai kriterijai konfliktuoja, bet tyrėjui atsiranda papildomas galutinio sprendinio parinkimo uždavinys. Šiame projekte prioritetas teikiamas vienai aiškiai apibrėžtai tinkamumo funkcijai ir keliems nepriklausomiems vertinimo rodikliams.
+
+Shi 2025 m. pasiūlė hierarchinį metodą, kuriame genetinis algoritmas, remdamasis viršūnių panašumu, pirmiausia išskiria lokalias bendruomenes, o vėliau jos jungiamos pagal moduliarumo kriterijų \cite{shi2025}. Toks atskyrimas leidžia nagrinėti smulkesnę struktūrą prieš optimizuojant bendrą skaidinį. Vis dėlto papildomi skaidymo ir jungimo etapai apsunkina atskirų operatorių poveikio vertinimą. Šiame projekte pasirenkamas vieno etapo algoritmas, kad būtų paprasčiau tirti mutacijos ir populiacijos dydžio poveikį. Tai nereiškia, kad hierarchinis metodas yra mažiau veiksmingas; jo pritaikymas galėtų būti vėlesnio tyrimo kryptis.
+
+\begin{table}[ht]\centering\small
+\caption{Genetinių metodų principų palyginimas}\label{tab:ga}
+\begin{tabularx}{\textwidth}{l X X X}\toprule
+Metodas & Optimizavimas & Privalumas & Ribotumas\\\midrule
+GA-Net & Bendruomenės kokybės funkcija & Gretimumo nuorodų kodavimas & Kita tikslo funkcija nei bazinių metodų\\
+MOGA & Keli kriterijai & Kompromisinių skaidinių paieška & Sudėtingesnė atranka ir rezultato pasirinkimas\\
+Shi (2025) & Vietinis skaidymas ir moduliarumas & Hierarchinė struktūros paieška & Papildomi apdorojimo etapai\\
+Siūlomas GA & Moduliarumas & Tiesioginis palyginimas su Louvain ir Leiden & Moduliarumo ribotumai\\\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Analitinės dalies apibendrinimas}
+Analizė leidžia pasirinkti sprendinio kodavimą, kuris išlaiko grafo struktūrą, bei tinkamumo funkciją, kuri taikoma ir alternatyviuose metoduose. Gretimumo nuorodų kodavimas sprendžia klasterių žymių suderinimo problemą ir leidžia gauti skirtingą klasterių skaičių. Moduliarumas tinka vidiniam vertinimui, bet jo ribotumai pagrindžia papildomų kriterijų poreikį. Turnyrinė atranka, tolygusis kryžminimas, mutacija ir elitizmas sudaro pradinę algoritmo konfigūraciją. Šie pasirinkimai yra projektiniai, o jų veiksmingumą reikės patikrinti eksperimentais.
+\section{Tyrimo metodologija}
+\subsection{Tyrimo klausimai}
+Tyrimu numatoma nustatyti, kokiomis sąlygomis pasirinktas genetinis algoritmas pateikia kokybiškus ir pakartojamus grafo skaidinius. Formuluojami trys klausimai:
+\begin{enumerate}
+\item Kaip grafo dydis ir tarpklasterinių ryšių dalis veikia genetinio algoritmo rezultatus?
+\item Kaip mutacijos intensyvumas ir populiacijos dydis veikia sprendinių kokybę, stabilumą ir vykdymo laiką?
+\item Kaip genetinio algoritmo rezultatai skiriasi nuo Louvain, Leiden ir žymių skleidimo metodų rezultatų tomis pačiomis sąlygomis?
+\end{enumerate}
+Numatomas darbo indėlis -- konkrečios GA konfigūracijos projektavimas ir vienodomis sąlygomis vykdomo palyginimo metodika. Nesiekiama teigti, kad patys genetiniai operatoriai yra nauji. Tikrinamas jų derinio tinkamumas pasirinktam uždaviniui.
+\subsection{Genetinio algoritmo projektavimas}
+Algoritmo įvestis yra grafas, populiacijos dydis $P$, kartų skaičius $T$, mutacijos intensyvumas $\lambda$, turnyro dydis $s$ ir atsitiktinių skaičių generatoriaus sėkla. Išvestis -- geriausias rastas skaidinys, jo moduliarumas, kartų geriausių reikšmių seka ir atliktų tinkamumo vertinimų skaičius. Viršūnės sunumeruojamos nuo 1 iki $n$, o pradinių identifikatorių atitikmenys išsaugomi.
+
+Pradinėje populiacijoje kiekvieno individo genai nepriklausomai parenkami iš $N(i)\cup\{i\}$. Dekoduojant naudojama nesikertančių aibių duomenų struktūra (angl. \textit{disjoint-set union}). Kiekvienai nuorodai sujungiamos atitinkamos aibės, o aibių atstovai nustato klasterius. Moduliarumas skaičiuojamas iš originalaus grafo briaunų, ne tik iš chromosomoje pasirinktų nuorodų. Priešingu atveju būtų vertinama kita grafo struktūra.
+
+Kiekvienoje kartoje išsaugomas vienas geriausias individas. Likę $P-1$ individų gaunami atliekant du turnyrus su grąžinimu, tolygųjį kryžminimą ir mutaciją. Kryžminimo metu kiekvienas genas imamas iš vieno iš tėvų su tikimybe $1/2$. Mutacijos tikimybė kiekvienam genui lygi $p_m=\min(1,\lambda/n)$. Taip tikėtinas mutacijų skaičius vienam palikuoniui nepriklauso nuo grafo dydžio, išskyrus atvejus, kai nėra galimų alternatyvų. Vienodą tinkamumą turintys individai pasirenkami atsitiktinai; elitizmo atveju paliekamas pirmas pagal nustatytą populiacijos tvarką.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[node distance=5mm, b/.style={draw,rounded corners,align=center,text width=65mm,minimum height=7mm,font=\small},a/.style={-{Stealth}}]
+\node[b] (start) {Įvesties patikra ir sėklos nustatymas};
+\node[b,below=of start] (init) {Pradinės populiacijos generavimas};
+\node[b,below=of init] (eval) {Dekodavimas ir tinkamumo vertinimas};
+\node[draw,diamond,aspect=3,align=center,font=\small,below=of eval] (stop) {Baigta $T$ kartų?};
+\node[b,below=of stop] (select) {Elitizmas ir turnyrinė atranka};
+\node[b,below=of select] (cross) {Kryžminimas ir mutacija};
+\node[b,below=of cross] (next) {Naujos populiacijos sudarymas};
+\node[b,text width=32mm,right=12mm of stop] (end) {Geriausio skaidinio išvestis};
+\draw[a] (start)--(init);\draw[a](init)--(eval);\draw[a](eval)--(stop);\draw[a](stop)--node[right,font=\small]{Ne}(select);\draw[a](select)--(cross);\draw[a](cross)--(next);\draw[a](next.west)--++(-.7,0)|-(eval.west);\draw[a](stop)--node[above,font=\small]{Taip}(end);
+\end{tikzpicture}
+\caption{Projektuojamo genetinio algoritmo veiklos schema}\label{fig:ga}
+\end{figure}
+
+Stabdymo sąlyga yra nustatytas kartų skaičius. Pradiniu derinimo etapu fiksuotas tinkamumo vertinimų biudžetas padeda sąžiningiau palyginti skirtingus populiacijos dydžius: $B=P+T(P-1)$. Pakartotinai vertinti nepakeisto elito nereikia. Vertinant vieną individą, dekodavimui reikia beveik tiesinio laiko pagal $n$, o moduliarumui -- $O(n+m)$ operacijų. Bendra skaičiavimo apimtis apytiksliai proporcinga $B(n+m)$, neįskaitant nedidelių aibių struktūros ir atrankos sąnaudų. Populiacijai saugoti reikia $O(Pn)$ atminties. Tai teorinis sąnaudų įvertis, kurį reikės patikrinti matuojant vykdymo laiką.
+\subsection{Testinių grafų rinkinys}
+Testiniai grafai skirstomi į tris grupes. Maži rankiniu būdu sudaryti grafai naudojami realizacijos teisingumui tikrinti; sintetiniai grafai su žinoma struktūra -- kontroliuojamiems eksperimentams; realus grafas -- papildomam praktinio pritaikomumo pavyzdžiui.
+
+\begin{table}[ht]\centering\small
+\caption{Numatomas testinių grafų rinkinys}\label{tab:graphs}
+\begin{tabularx}{\textwidth}{l X X}\toprule
+Grafas & Charakteristikos & Paskirtis\\\midrule
+Du trikampiai & 6 viršūnės, 7 briaunos & Moduliarumo ir dekodavimo patikra\\
+Atskiros komponentės & Du nesujungti trikampiai ir izoliuota viršūnė & Susietumo ir izoliuotų viršūnių patikra\\
+LFR & $n=250,500,1000$; keičiama $\mu$ & Dydžio ir klasterių atskiriamumo tyrimas\\
+Karate Club & 34 viršūnės; žinoma klubo skilimo informacija & Realios struktūros analizė\\\bottomrule
+\end{tabularx}
+\end{table}
+LFR generatorius leidžia sudaryti nevienodo dydžio klasterius ir nevienodo laipsnio viršūnes \cite{lfr}. Maišymosi parametras $\mu$ aprašo numatomą viršūnės ryšių su kitais klasteriais dalį. Kuo ši dalis didesnė, tuo mažiau aiškios bendruomenių ribos. Tyrimui siūlomos reikšmės $\mu\in\{0{,}1;0{,}3;0{,}5;0{,}7\}$, laipsnių skirstinio rodiklis 2,5, klasterių dydžių skirstinio rodiklis 1,5, vidutinis laipsnis 10, didžiausias laipsnis 40 ir klasterių dydžiai nuo 15 iki 60. Tai pradinės generatoriaus konfigūracijos; jų įvykdomumas bus patikrintas prieš pagrindinį eksperimentą. Nesėkmingos generacijos registruojamos, o ne tyliai pakeičiamos palankesniais grafais.
+
+Kiekvienai dydžio ir maišymosi parametro porai numatoma sugeneruoti penkis nepriklausomus grafus. Generavimo sėklos bus iš anksto nustatytos ir atskirtos nuo algoritmų sėklų. Etaloniniai klasteriai išsaugomi atskirame faile ir perduodami tik vertinimo moduliui. Karate Club grafas grindžiamas Zachary tyrimu \cite{zachary}; žinomas klubo skilimas yra orientyras, bet nebūtinai vienintelis struktūriškai pagrįstas skaidinys.
+
+Visi grafai tikrinami prieš vykdymą. Turi būti išlaikytos visos viršūnės, net izoliuotos. Kilpos ir lygiagrečios briaunos neleidžiamos; netinkami duomenys atmetami ir jų priežastis registruojama. Grafams be briaunų moduliarumas neapibrėžtas, todėl jie neįtraukiami į pagrindinį palyginimą. Realiojo grafo svoriai, jei tokie pateikiami bibliotekos duomenyse, nenaudojami. Tas pats nesvertinis grafas perduodamas visiems metodams.
+\subsection{Eksperimentų scenarijai}
+Prieš pagrindinį tyrimą numatomi realizacijos testai. Tikrinama, ar kiekviena viršūnė priklauso tik vienam klasteriui, ar kiekvienas genas galioja, ar kiekvienas GA klasteris susietas ir ar apskaičiuotas moduliarumas sutampa su nepriklausoma bibliotekos funkcija. Rankinio dviejų trikampių pavyzdžio tikėtina reikšmė $5/14$. Skirtingai sunumeruoti tapatūs skaidiniai turi duoti ARI ir NMI reikšmes, lygias vienetui. Numatoma skaitinė moduliarumo paklaidos tolerancija $10^{-9}$. Šie kriterijai yra būsimi priėmimo kriterijai, ne jau gauti testų rezultatai.
+
+Parametrų derinimui naudojami papildomi LFR grafai, nepatenkantys į pagrindinį testinį rinkinį. Siūlomi populiacijos dydžiai 25, 50 ir 100, mutacijos intensyvumai 0,5, 1 ir 2 bei turnyro dydis 3. Kiekvienai konfigūracijai skiriamas iki 10000 tinkamumo vertinimų biudžetas, kartų skaičių apskaičiuojant pagal formulę $T=\lfloor(10000-P)/(P-1)\rfloor$. Kiekvienas derinys vykdomas dešimt kartų su skirtingomis sėklomis. Pirmiausia lyginama moduliarumo mediana, o panašios kokybės atveju -- stabilumas ir vykdymo laikas. Etaloniniai ARI ir NMI registruojami diagnostikai. Pasirinkta konfigūracija fiksuojama prieš pagrindinį palyginimą.
+
+\begin{table}[ht]\centering\small
+\caption{Eksperimentų scenarijai}\label{tab:scenarios}
+\begin{tabularx}{\textwidth}{l X X X}\toprule
+Nr. & Keičiamas veiksnys & Pastovios sąlygos & Vertinimas\\\midrule
+S1 & Grafo dydis & $\mu$, GA konfigūracija & Laikas, $Q$, ARI, NMI\\
+S2 & Maišymosi parametras & Dydis, GA konfigūracija & ARI, NMI, $Q$\\
+S3 & $P$, $\lambda$ & Derinimo grafai, vertinimų biudžetas & Kokybė ir stabilumas\\
+S4 & Vykdymo sėkla & Tas pats grafas ir konfigūracija & Porinis ARI, $Q$ sklaida\\
+S5 & Algoritmas & Tas pats grafas ir aplinka & Visi vertinimo rodikliai\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Pagrindiniame tyrime kiekvienas iš keturių metodų vykdomas 20 kartų kiekviename testiniame grafe. Taip 60 sintetinių grafų sudarytų 4800 vykdymų. Jei bandomojo vykdymo metu nustatoma, kad sąnaudos per didelės, planas mažinamas vienodai visiems metodams ir pakeitimas dokumentuojamas iki pagrindinių matavimų. Louvain ir Leiden moduliarumo skiriamosios gebos parametras nustatomas į 1. Žymių skleidimui naudojamas asinchroninis variantas. Bazinių metodų stabdymo taisyklės paliekamos pagal pasirinktų realizacijų dokumentaciją; skirtingi metodai neturi dirbtinai vienodo iteracijų skaičiaus, todėl registruojamas faktinis laikas.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[node distance=5mm,b/.style={draw,rounded corners,align=center,text width=85mm,minimum height=8mm,font=\small},a/.style={-{Stealth}}]
+\node[b](g){Grafų generavimas ir įvesties patikra};
+\node[b,below=of g](d){Derinimo ir testinių grafų atskyrimas};
+\node[b,below=of d](p){Realizacijos patikra ir GA parametrų derinimas};
+\node[b,below=of p](f){Konfigūracijų fiksavimas};
+\node[b,below=of f](r){GA ir alternatyvių metodų pakartotiniai vykdymai};
+\node[b,below=of r](m){Metrikų skaičiavimas ir rezultatų registravimas};
+\node[b,below=of m](s){Stabilumo analizė ir metodų palyginimas};
+\foreach \u/\v in {g/d,d/p,p/f,f/r,r/m,m/s}{\draw[a](\u)--(\v);}
+\end{tikzpicture}
+\caption{Numatoma tyrimo vykdymo eiga}\label{fig:research}
+\end{figure}
+\subsection{Rezultatų vertinimas ir validavimas}
+Kiekvienam grafui ir metodui skaičiuojama moduliarumo, NMI, ARI bei vykdymo laiko mediana ir tarpkvartilinis plotis. Papildomai pateikiamas vidurkis ir standartinis nuokrypis, kai rodiklis apibrėžtas. Jei $z_r$ yra vieno vykdymo rodiklis, jo imties standartinis nuokrypis yra
+\begin{equation}
+ s_z=\sqrt{\frac{1}{R-1}\sum_{r=1}^R(z_r-\overline z)^2},\qquad
+ \overline z=\frac1R\sum_{r=1}^R z_r.
+\end{equation}
+Mažas moduliarumo nuokrypis savaime negarantuoja, kad gauti tokie patys klasteriai. Todėl skaidinių stabilumas bus vertinamas visų vykdymų porų ARI vidurkiu:
+\begin{equation}
+ S=\frac{2}{R(R-1)}\sum_{r<t}\mathrm{ARI}(\mathcal C_r,\mathcal C_t).
+\end{equation}
+Kai $R=20$, susidaro 190 porų. Jos nėra nepriklausomos imtys, todėl nebus naudojamos kaip 190 nepriklausomų stebėjimų statistinėms išvadoms. Stabilumo rodiklis apskaičiuojamas atskirai kiekvienam grafui. Papildomai fiksuojamas klasterių skaičius, jų dydžių pasiskirstymas ir nesusietų klasterių skaičius.
+
+Metodai lyginami poromis tame pačiame grafe, pirmiausia apskaičiuojant skirtumus tarp vykdymų medianų. Tuomet apibendrinami skirtingų grafų skirtumai pagal dydį ir $\mu$. Taip vienas grafas su daugybe pakartotinių vykdymų neįgyja nepagrįstai didelio svorio. Rezultatai vaizduojami dėžučių diagramomis ir priklausomybės nuo $\mu$ grafikais. Jei moduliarumas didėja, o ARI mažėja, toks rezultatas interpretuojamas kaip optimizavimo kriterijaus ir etaloninės struktūros nesutapimas, o ne automatinis algoritmo pagerėjimas.
+
+Tyrimo validumą ribos pasirinktas grafų generatorius, vienas realus grafas, ribotas parametrų rinkinys ir skaičiavimo biudžetas. Gautos išvados negalės būti tiesiogiai pritaikytos svertiniams, orientuotiesiems ar persidengiančių bendruomenių grafams. Net ir aukštas stabilumas gali reikšti nuosekliai randamą nekokybišką skaidinį. Todėl stabilumas visada nagrinėjamas kartu su kokybės kriterijais.
+\subsection{Tyrimo vykdymo aplinka}
+Numatoma naudoti Python, nes galima atskirti grafo duomenų apdorojimą, genetinio algoritmo realizaciją ir metrikų skaičiavimą. NetworkX biblioteka turi grafų generavimo ir bendruomenių paieškos priemones \cite{nx}, scikit-learn -- skaidinių palyginimo funkcijas \cite{sk}. Leiden realizacijai numatoma naudoti python-igraph ir leidenalg, o rezultatų analizei -- NumPy, pandas bei Matplotlib. Bibliotekų versijos bus užfiksuotos prieš vykdant eksperimentus; šiame etape jų įdiegimas ir suderinamumas dar netikrintas.
+
+Tyrimas planuojamas viename kompiuteryje, vienu metu vykdant vieną algoritmo egzempliorių. Registruojami operacinės sistemos, procesoriaus, atminties ir Python versijos duomenys. Vykdymo laikas matuojamas monotonišku didelės raiškos laikrodžiu nuo algoritmo paleidimo iki skaidinio gavimo, įtraukiant metodui būtiną grafo konvertavimą, bet neįtraukiant failų skaitymo ir nepriklausomų metrikų skaičiavimo. Bazinių bibliotekų realizacijų ir Python GA našumo skirtumai bus aptarti kaip palyginimo ribotumas.
+
+Rezultatų faile numatomi stulpeliai: grafo identifikatorius, dydis, briaunų skaičius, generatoriaus sėkla, algoritmo pavadinimas, konfigūracija, vykdymo sėkla, moduliarumas, ARI, NMI, laidumo mediana, klasterių skaičius, vykdymo laikas ir vykdymo būsena. Skaidiniai išsaugomi atskirai, kad stabilumo metrikas būtų galima perskaičiuoti. Programos kodas, konfigūracija ir paleidimo instrukcijos bus versijuojami. Sintetiniai grafai nereikalauja asmens duomenų; realaus duomenų rinkinio kilmė ir naudojimo sąlygos bus dokumentuojamos prieš platinant rinkinius.
+\section{Tolesnio darbo gairės}
+Pirmiausia numatoma realizuoti chromosomos dekodavimą ir moduliarumo funkciją, patikrinti jas mažais grafais ir palyginti su bibliotekos rezultatais. Toliau bus įgyvendinti genetiniai operatoriai bei populiacijos valdymas. Po funkcinių testų bus atliekamas nedidelės apimties bandomasis vykdymas, skirtas generatoriaus parametrų įvykdomumui ir skaičiavimo sąnaudoms įvertinti. Tuomet bus derinami GA parametrai, fiksuojama konfigūracija ir vykdomas pagrindinis tyrimas pagal \ref{tab:scenarios} lentelę. Galiausiai bus analizuojami kokybės ir stabilumo skirtumai bei jų ryšys su grafo struktūra.
+\sectionnonum{Išvados}
+\begin{enumerate}
+\item Grafų klasterizavimo uždaviniui reikalingi keli vertinimo kriterijai. Moduliarumas leidžia vertinti skaidinį be etaloninių žymių, tačiau dėl skiriamosios gebos ribos jį tikslinga papildyti ARI, NMI ir klasterių ribų vertinimu.
+\item Išnagrinėti Louvain, Leiden ir žymių skleidimo metodai sudaro palyginimo pagrindą. Genetiniai algoritmai leidžia keisti sprendinių kodavimą ir paieškos operatorius, bet reikalauja papildomų tinkamumo vertinimų ir parametrų derinimo.
+\item GA-Net, kelių kriterijų ir hierarchinių genetinių algoritmų analizė pagrindžia struktūrinio kodavimo pasirinkimą ir vieno kriterijaus optimizavimo supaprastinimą šiame projekte. Pasirinkimas nereiškia įrodyto pranašumo prieš daugiakriterius metodus.
+\item Projektuojamam algoritmui pasirinktas gretimumo nuorodų kodavimas, moduliarumo funkcija, turnyrinė atranka, tolygusis kryžminimas, mutacija ir elitizmas. Numatyta izoliuotų viršūnių bei netinkamos įvesties tvarkymo logika.
+\item Parengtas pakartotinių eksperimentų planas, apimantis sintetinius ir realius grafus, skirtingus grafo dydžius, maišymosi parametrus bei atsitiktines sėklas. Stabilumui vertinti numatomas porinis skaidinių ARI ir kokybės rodiklių sklaida.
+\item Apibrėžta realizacijos patikros ir palyginimo metodologija. Algoritmo praktinis veiksmingumas, vykdymo sąnaudos bei pranašumai prieš alternatyvius metodus dar nėra nustatyti ir bus tikrinami tolesniame tyrimo etape.
+\end{enumerate}
+\printbibliography[heading=bibintoc,title={Literatūra ir šaltiniai}]
+\end{document}

@@ -1,14 +1,32 @@
 [0] Config.pm:344> INFO - This is Biber 2.24
 [0] Config.pm:347> INFO - Logfile is 'out/Template.blg'
-[33] biber:357> INFO - === Sun Dec  6, 2026, 00:16:24
-[41] Biber.pm:434> INFO - Reading 'out/Template.bcf'
-[67] Biber.pm:1017> INFO - Found 17 citekeys in bib section 0
-[75] Biber.pm:4507> INFO - Processing section 0
-[79] Biber.pm:4700> INFO - Looking for bibtex file 'bibliografija.bib' for section 0
-[80] bibtex.pm:1752> INFO - LaTeX decoding ...
-[84] bibtex.pm:1558> INFO - Found BibTeX data source 'bibliografija.bib'
-[149] UCollate.pm:95> INFO - Overriding locale 'lt-LT' defaults 'variable = shifted' with 'variable = non-ignorable'
-[149] UCollate.pm:95> INFO - Overriding locale 'lt-LT' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[149] Biber.pm:4336> INFO - Sorting list 'anyt/global//global/global/global' of type 'entry' with template 'anyt' and locale 'lt-LT'
-[157] bbl.pm:707> INFO - Writing 'out/Template.bbl' with encoding 'UTF-8'
-[160] bbl.pm:810> INFO - Output to out/Template.bbl
+[32] biber:357> INFO - === Mon Dec  7, 2026, 00:46:13
+[39] Biber.pm:434> INFO - Reading 'out/Template.bcf'
+[65] Biber.pm:1017> INFO - Found 17 citekeys in bib section 0
+[72] Biber.pm:4507> INFO - Processing section 0
+[76] Biber.pm:4700> INFO - Looking for bibtex file 'bibliografija.bib' for section 0
+[77] bibtex.pm:1752> INFO - LaTeX decoding ...
+[80] bibtex.pm:1558> INFO - Found BibTeX data source 'bibliografija.bib'
+[83] UCollate.pm:95> INFO - Overriding locale 'lt-LT' defaults 'variable = shifted' with 'variable = non-ignorable'
+[84] UCollate.pm:95> INFO - Overriding locale 'lt-LT' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[84] Biber.pm:4336> INFO - Sorting list 'anyt/global//global/global/global' of type 'entry' with template 'anyt' and locale 'lt-LT'
+[84] bbl.pm:707> INFO - Writing 'out/Template.bbl' with encoding 'UTF-8'
+[84] bbl.pm:810> INFO - Output to out/Template.bbl
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'amsdoc' (section 0)
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'mtoolsdoc' (section 0)
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'physdoc' (section 0)
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'PvzInternetinisPuslapis' (section 0)
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'dataset' (section 0)
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'PvzStraipsnLt' (section 0)
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'PvzStraipsnEn' (section 0)
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'PvzKonfLt' (section 0)
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'PvzKonfEn' (section 0)
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'PvzKnygLt' (section 0)
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'PvzKnygEn' (section 0)
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'PvzMagistrLt' (section 0)
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'PvzPhdEn' (section 0)
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'PvzElPubLt' (section 0)
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'PvzElPubEn' (section 0)
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'chatgpt_bendrai' (section 0)
+[84] Biber.pm:133> WARN - I didn't find a database entry for 'chatgpt_pokalbis' (section 0)
+[84] Biber.pm:135> INFO - WARNINGS: 17

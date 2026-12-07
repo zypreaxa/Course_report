@@ -1,0 +1,14 @@
+[0] Config.pm:344> INFO - This is Biber 2.24
+[0] Config.pm:347> INFO - Logfile is 'out/bakalaurinis.blg'
+[31] biber:357> INFO - === Mon Dec  7, 2026, 00:49:30
+[37] Biber.pm:434> INFO - Reading 'out/bakalaurinis.bcf'
+[67] Biber.pm:1017> INFO - Found 15 citekeys in bib section 0
+[77] Biber.pm:4507> INFO - Processing section 0
+[83] Biber.pm:4700> INFO - Looking for bibtex file 'bibliografija.bib' for section 0
+[83] bibtex.pm:1752> INFO - LaTeX decoding ...
+[87] bibtex.pm:1558> INFO - Found BibTeX data source 'bibliografija.bib'
+[138] UCollate.pm:95> INFO - Overriding locale 'lt-LT' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[138] UCollate.pm:95> INFO - Overriding locale 'lt-LT' defaults 'variable = shifted' with 'variable = non-ignorable'
+[138] Biber.pm:4336> INFO - Sorting list 'anyt/global//global/global/global' of type 'entry' with template 'anyt' and locale 'lt-LT'
+[147] bbl.pm:707> INFO - Writing 'out/bakalaurinis.bbl' with encoding 'UTF-8'
+[149] bbl.pm:810> INFO - Output to out/bakalaurinis.bbl

@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026/Arch Linux)  (format=lualatex 2026.10.21)  6 DEC 2026 00:16
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026/Arch Linux)  (format=lualatex 2026.10.21)  7 DEC 2026 00:46
  restricted system commands enabled.
  file:line:error style messages enabled.
 **Template.tex
@@ -1063,7 +1063,127 @@ Package biblatex Info: Automatic encoding selection.
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'Template.bbl' found.
 
-(./out/Template.bbl)
+(./out/Template.bbl
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                PvzElPubEn
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                PvzElPubLt
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                PvzInternetinisPuslapis
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                PvzKnygEn
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                PvzKnygLt
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                PvzKonfEn
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                PvzKonfLt
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                PvzMagistrLt
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                PvzPhdEn
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                PvzStraipsnEn
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                PvzStraipsnLt
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                amsdoc
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                chatgpt_bendrai
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                chatgpt_pokalbis
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                dataset
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                mtoolsdoc
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                physdoc
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+)
 Package biblatex Info: Reference section=0 on input line 49.
 Package biblatex Info: Reference segment=0 on input line 49.
  (/usr/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
@@ -1105,7 +1225,7 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 36.
 (/usr/share/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Overfull \hbox (13.25008pt too wide) in paragraph at lines 36--47
+Overfull \hbox (54.1467pt too wide) in paragraph at lines 36--47
  [][] 
  []
 
@@ -1167,10 +1287,21 @@ Overfull \hbox (43.94272pt too wide) detected at line 21
 
 ] [10
 
-] [11
+]
 
-] [12] [13]
-<images/AIC.png, id=166, 370.38374pt x 161.403pt>
+LaTeX Warning: Citation 'amsdoc' on page 11 undefined on input line 139.
+
+
+LaTeX Warning: Citation 'mtoolsdoc' on page 11 undefined on input line 155.
+
+[11
+
+]
+
+LaTeX Warning: Citation 'physdoc' on page 12 undefined on input line 165.
+
+[12] [13]
+<images/AIC.png, id=159, 370.38374pt x 161.403pt>
 File: images/AIC.png Graphic file (type png)
 <use images/AIC.png>
 Package luatex.def Info: images/AIC.png  used on input line 351.
@@ -1182,12 +1313,61 @@ LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <12> not available
 (Font)              Font shape `TU/lmtt/b/n' tried instead on input line 385.
  [16
 
-] [17
+]
+
+LaTeX Warning: Empty bibliography on input line 403.
+
+[17
 
 ]
-[18
 
-] [19
+LaTeX Warning: Citation 'PvzInternetinisPuslapis' on page 18 undefined on input
+ line 415.
+
+
+LaTeX Warning: Citation 'dataset' on page 18 undefined on input line 416.
+
+
+LaTeX Warning: Citation 'PvzStraipsnLt' on page 18 undefined on input line 417.
+
+
+
+LaTeX Warning: Citation 'PvzStraipsnEn' on page 18 undefined on input line 417.
+
+
+
+LaTeX Warning: Citation 'PvzKonfLt' on page 18 undefined on input line 418.
+
+
+LaTeX Warning: Citation 'PvzKonfEn' on page 18 undefined on input line 418.
+
+
+LaTeX Warning: Citation 'PvzKnygLt' on page 18 undefined on input line 419.
+
+
+LaTeX Warning: Citation 'PvzKnygEn' on page 18 undefined on input line 419.
+
+
+LaTeX Warning: Citation 'PvzMagistrLt' on page 18 undefined on input line 420.
+
+
+LaTeX Warning: Citation 'PvzPhdEn' on page 18 undefined on input line 420.
+
+
+LaTeX Warning: Citation 'PvzElPubLt' on page 18 undefined on input line 421.
+
+
+LaTeX Warning: Citation 'PvzElPubEn' on page 18 undefined on input line 421.
+
+
+LaTeX Warning: Citation 'chatgpt_bendrai' on page 18 undefined on input line 42
+4.
+
+
+LaTeX Warning: Citation 'chatgpt_pokalbis' on page 18 undefined on input line 4
+24.
+
+[18
 
 ] (./out/Template.aux)
  ***********
@@ -1200,14 +1380,14 @@ Package logreq Info: Writing requests to 'Template.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 26224 strings out of 476076
+ 26117 strings out of 476076
  100000,1648299 words of node,token memory allocated
- 931 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 3 glue, 4 kern, 1 glyph, 38 attribute, 106 glue_spe
-c, 38 attribute_list, 1 write, 7 pdf_action nodes
-   avail lists: 1:4,2:1135,3:525,4:83,5:797,6:99,7:5723,8:80,9:842,10:12,11:347
- 48131 multiletter control sequences out of 65536+600000
- 91 fonts using 44007119 bytes
+ 861 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 3 glue, 4 kern, 1 glyph, 32 attribute, 104 glue_spe
+c, 32 attribute_list, 1 write, 1 pdf_action nodes
+   avail lists: 1:3,2:1013,3:273,4:79,5:797,6:85,7:5352,8:60,9:842,10:12,11:349
+ 48042 multiletter control sequences out of 65536+600000
+ 90 fonts using 42308231 bytes
  117i,23n,112p,696b,2027s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 warning  (pdf backend): unreferenced destination with name '\\spacefactor\040\\@
@@ -1226,10 +1406,10 @@ fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texmf-dist/fonts/type1/publi
 c/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/c
 msy8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb><
 /usr/share/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on Template.pdf (19 pages, 362775 bytes).
+Output written on Template.pdf (18 pages, 352443 bytes).
 
-PDF statistics: 401 PDF objects out of 1000 (max. 8388607)
- 339 compressed objects within 4 object streams
- 74 named destinations out of 1000 (max. 1048576)
+PDF statistics: 343 PDF objects out of 1000 (max. 8388607)
+ 283 compressed objects within 3 object streams
+ 56 named destinations out of 1000 (max. 1048576)
  153 words of extra memory for PDF output out of 10000 (max. 100000000)
 
